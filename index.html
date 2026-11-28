@@ -3,816 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://images.unsplash.com data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Flug der Fantasie – Begleitete virtuelle Ausflüge, Golf, Entspannung und persönliche Betreuung für Seniorinnen, Senioren und Genießer.">
     <title>Flug der Fantasie – Begleitete Virtuelle Realität</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #14284b;
-            --primary-light: #1e3b6d;
-            --accent: #b8860b;
-            --accent-hover: #9a6f08;
-            --teal: #0f766e;
-            --bg-warm: #fdfbf7;
-            --bg-card: #ffffff;
-            --text-main: #1e293b;
-            --text-muted: #475569;
-            --border-soft: #e2e8f0;
-            --shadow-sm: 0 4px 16px rgba(20, 40, 75, 0.06);
-            --shadow-md: 0 12px 32px rgba(20, 40, 75, 0.12);
-            --radius-lg: 20px;
-            --radius-md: 14px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-size: 18px;
-            max-width: 100%;
-            overflow-x: hidden;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-warm);
-            color: var(--text-main);
-            line-height: 1.65;
-            max-width: 100%;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3 {
-            font-family: 'Playfair Display', Georgia, serif;
-            color: var(--primary);
-            line-height: 1.25;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        /* Header */
-        header {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-soft);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            padding: 0.75rem 1.5rem;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            text-decoration: none;
-        }
-
-        .brand img {
-            height: 60px;
-            width: auto;
-            border-radius: 8px;
-            object-fit: contain;
-        }
-
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .brand-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .brand-sub {
-            font-size: 0.8rem;
-            color: var(--accent);
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-main);
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #ffffff 0%, #f3efe6 100%);
-            padding: 4rem 1.5rem 4.5rem;
-            border-bottom: 1px solid var(--border-soft);
-        }
-
-        .hero-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .hero-logo-wrap {
-            margin-bottom: 1.25rem;
-        }
-
-        .hero-logo-wrap img {
-            max-height: 110px;
-            width: auto;
-            border-radius: 12px;
-        }
-
-        .badge {
-            display: inline-block;
-            background: rgba(184, 134, 11, 0.14);
-            color: #855e00;
-            font-weight: 700;
-            font-size: 0.85rem;
-            padding: 0.4rem 0.95rem;
-            border-radius: 999px;
-            margin-bottom: 1rem;
-            letter-spacing: 0.03em;
-        }
-
-        .hero h1 {
-            font-size: 2.55rem;
-            margin-bottom: 1.15rem;
-        }
-
-        .hero-lead {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            margin-bottom: 1.75rem;
-        }
-
-        .hero-highlights {
-            list-style: none;
-            margin-bottom: 2rem;
-            display: grid;
-            gap: 0.65rem;
-        }
-
-        .hero-highlights li {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.65rem;
-            font-weight: 500;
-            color: var(--text-main);
-        }
-
-        .check-icon {
-            color: var(--teal);
-            font-weight: 800;
-            font-size: 1.2rem;
-            line-height: 1.4;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            max-width: 560px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            padding: 1rem 1.5rem;
-            border-radius: var(--radius-md);
-            font-family: inherit;
-            font-size: 1rem;
-            font-weight: 700;
-            text-decoration: none;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: all 0.25s ease;
-            text-align: left;
-            line-height: 1.4;
-        }
-
-        .btn-primary {
-            background-color: var(--primary);
-            color: #ffffff;
-            box-shadow: 0 8px 20px rgba(20, 40, 75, 0.22);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--primary-light);
-            transform: translateY(-2px);
-        }
-
-        .btn-mail {
-            background-color: var(--accent);
-            color: #ffffff;
-        }
-
-        .btn-mail:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(-2px);
-        }
-
-        .hero-visual {
-            position: relative;
-        }
-
-        .hero-card {
-            background: var(--bg-card);
-            padding: 1rem;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-soft);
-        }
-
-        .hero-card img {
-            width: 100%;
-            height: 410px;
-            object-fit: cover;
-            border-radius: 14px;
-        }
-
-        .hero-caption {
-            margin-top: 0.9rem;
-            text-align: center;
-            font-weight: 600;
-            color: var(--primary);
-            font-size: 0.95rem;
-        }
-
-        /* Section Generic */
-        section {
-            padding: 4.5rem 1.5rem;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            max-width: 780px;
-            margin: 0 auto 3.25rem;
-        }
-
-        .section-header h2 {
-            font-size: 2.15rem;
-            margin-bottom: 0.85rem;
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-        }
-
-        /* Alternating Feature Blocks */
-        .experience-list {
-            display: flex;
-            flex-direction: column;
-            gap: 3rem;
-        }
-
-        .experience-item {
-            background: var(--bg-card);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border-soft);
-            overflow: hidden;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: stretch;
-        }
-
-        .experience-item.reverse .exp-media {
-            order: 2;
-        }
-
-        .experience-item.reverse .exp-content {
-            order: 1;
-        }
-
-        .exp-media {
-            min-height: 330px;
-            position: relative;
-            background: #e2e8f0;
-        }
-
-        .exp-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .exp-tag {
-            position: absolute;
-            top: 1rem;
-            left: 1rem;
-            background: rgba(20, 40, 75, 0.9);
-            color: #ffffff;
-            padding: 0.35rem 0.85rem;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 700;
-        }
-
-        .exp-content {
-            padding: 2.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .exp-content h3 {
-            font-size: 1.7rem;
-            margin-bottom: 0.9rem;
-        }
-
-        .exp-content p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .exp-bullets {
-            list-style: none;
-            display: grid;
-            gap: 0.5rem;
-            color: var(--text-main);
-            font-weight: 500;
-        }
-
-        .exp-bullets li::before {
-            content: "✓ ";
-            color: var(--teal);
-            font-weight: 800;
-        }
-
-        /* Contact & Booking Banner */
-        .booking-section {
-            background: var(--primary);
-            color: #ffffff;
-            border-radius: var(--radius-lg);
-            padding: 3.5rem 2.5rem;
-            box-shadow: var(--shadow-md);
-            text-align: center;
-        }
-
-        .booking-section h2 {
-            color: #ffffff;
-            font-size: 2.1rem;
-            margin-bottom: 0.85rem;
-        }
-
-        .booking-section p {
-            color: #dbeafe;
-            max-width: 720px;
-            margin: 0 auto 2.25rem;
-            font-size: 1.1rem;
-        }
-
-        .booking-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.25rem;
-            justify-content: center;
-            align-items: stretch;
-            margin-bottom: 2.25rem;
-        }
-
-        .booking-buttons .btn {
-            max-width: 480px;
-            text-align: center;
-            justify-content: center;
-        }
-
-        .btn-gold-solid {
-            background: var(--accent);
-            color: #ffffff;
-            border-color: var(--accent);
-        }
-
-        .btn-gold-solid:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
-        }
-
-        .contact-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2rem;
-            padding-top: 1.75rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.18);
-            font-size: 1rem;
-        }
-
-        .contact-bar a {
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .contact-bar a:hover {
-            text-decoration: underline;
-            color: #fde68a;
-        }
-
-        .price-banner {
-            margin-top: 1.75rem;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(253, 230, 138, 0.5);
-            border-radius: 14px;
-            padding: 1.15rem 1.5rem;
-            font-size: 1.08rem;
-            color: #ffffff;
-        }
-
-        /* Author Section at the bottom */
-        .author-section {
-            background: #ffffff;
-            border-top: 1px solid var(--border-soft);
-        }
-
-        .author-card {
-            background: var(--bg-warm);
-            border: 1px solid var(--border-soft);
-            border-radius: var(--radius-lg);
-            padding: 3rem;
-            display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 2.75rem;
-            align-items: center;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .author-photo-wrap {
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            box-shadow: var(--shadow-md);
-            border: 4px solid #ffffff;
-            background: #e2e8f0;
-        }
-
-        .author-photo-wrap img {
-            width: 100%;
-            height: 400px;
-            object-fit: cover;
-            object-position: top center;
-        }
-
-        .author-badge {
-            display: inline-block;
-            color: var(--accent);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-size: 0.85rem;
-            margin-bottom: 0.45rem;
-        }
-
-        .author-name {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 0.35rem;
-        }
-
-        .author-info h2 {
-            font-size: 2rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .author-quote {
-            font-size: 1.15rem;
-            color: var(--text-main);
-            background: #ffffff;
-            padding: 1.65rem;
-            border-left: 5px solid var(--accent);
-            border-radius: 0 var(--radius-md) var(--radius-md) 0;
-            box-shadow: var(--shadow-sm);
-            margin-bottom: 1.5rem;
-        }
-
-        .author-pillars {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .pillar-tag {
-            background: rgba(20, 40, 75, 0.08);
-            color: var(--primary);
-            padding: 0.45rem 1rem;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        /* Legal & Datenschutz Sections */
-        .privacy-section {
-            background: var(--bg-warm);
-            border-top: 1px solid var(--border-soft);
-            padding: 3.5rem 1.5rem;
-        }
-
-        .privacy-card {
-            background: #ffffff;
-            border: 1px solid var(--border-soft);
-            border-radius: var(--radius-lg);
-            padding: 2.5rem;
-            box-shadow: var(--shadow-sm);
-            font-size: 0.92rem;
-            color: var(--text-muted);
-        }
-
-        .privacy-card h2 {
-            font-size: 1.65rem;
-            margin-bottom: 1rem;
-        }
-
-        .privacy-card h3 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin: 1.25rem 0 0.4rem;
-        }
-
-        .privacy-card p {
-            margin-bottom: 0.65rem;
-        }
-
-        /* Footer */
-        footer {
-            background: #0f1d36;
-            color: #cbd5e1;
-            padding: 2.5rem 1.5rem;
-            text-align: center;
-            font-size: 0.92rem;
-        }
-
-        footer a {
-            color: #fde68a;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* Modal for Contact Form */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(4px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            z-index: 1000;
-            overflow-y: auto;
-        }
-
-        .modal-backdrop.active {
-            display: flex;
-        }
-
-        .modal-box {
-            background: #ffffff;
-            width: 100%;
-            max-width: 560px;
-            border-radius: var(--radius-lg);
-            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
-            overflow: hidden;
-            animation: popIn 0.22s ease-out;
-            margin: auto;
-        }
-
-        @keyframes popIn {
-            from { transform: scale(0.95); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .modal-header {
-            background: var(--primary);
-            color: #ffffff;
-            padding: 1.25rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .modal-header h3 {
-            color: #ffffff;
-            font-size: 1.3rem;
-        }
-
-        .close-btn {
-            background: transparent;
-            border: none;
-            color: #ffffff;
-            font-size: 1.65rem;
-            cursor: pointer;
-            line-height: 1;
-        }
-
-        .modal-body {
-            padding: 1.5rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.1rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 0.4rem;
-            color: var(--primary);
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 1rem;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        .consent-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.65rem;
-            margin-bottom: 1.15rem;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 0.75rem 0.9rem;
-            font-size: 0.88rem;
-            line-height: 1.45;
-            color: var(--text-main);
-        }
-
-        .consent-row input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            min-width: 20px;
-            margin-top: 2px;
-            accent-color: var(--primary);
-            cursor: pointer;
-        }
-
-        .consent-row label {
-            cursor: pointer;
-            font-weight: 500;
-        }
-
-        .consent-row a {
-            color: var(--primary);
-            font-weight: 700;
-            text-decoration: underline;
-        }
-
-        .nav-container,
-        .hero-grid > div,
-        .experience-item > div,
-        .exp-content,
-        .author-card > div,
-        .author-info,
-        .booking-section,
-        .privacy-card {
-            min-width: 0;
-            max-width: 100%;
-        }
-
-        .btn,
-        .contact-bar a,
-        .pillar-tag {
-            max-width: 100%;
-            overflow-wrap: anywhere;
-            word-break: break-word;
-        }
-
-        @media (max-width: 920px) {
-            .hero-grid,
-            .experience-item,
-            .author-card {
-                grid-template-columns: 1fr;
-            }
-
-            .experience-item.reverse .exp-media,
-            .experience-item.reverse .exp-content {
-                order: unset;
-            }
-
-            .hero h1 {
-                font-size: 2.05rem;
-            }
-
-            .author-photo-wrap img {
-                height: 360px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            html {
-                font-size: 16px;
-            }
-
-            section {
-                padding: 3rem 1rem;
-            }
-
-            .hero {
-                padding: 2.5rem 1rem 3rem;
-            }
-
-            .hero h1 {
-                font-size: 1.75rem;
-            }
-
-            .exp-content,
-            .booking-section,
-            .author-card,
-            .privacy-card {
-                padding: 1.5rem 1.15rem;
-            }
-
-            .author-quote {
-                padding: 1.1rem;
-                font-size: 1rem;
-            }
-
-            .contact-bar {
-                gap: 0.9rem;
-            }
-        }
-    </style>
+    <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
 
-    <!-- Navigation -->
+    <a href="#main" class="skip-link">Zum Inhalt springen</a>
+
     <header>
         <div class="nav-container">
             <a href="#top" class="brand">
-                <img src="IMG_9038.jpeg" alt="Flug der Fantasie Logo" onerror="this.style.display='none'">
+                <img src="IMG_9038.jpeg" alt="Flug der Fantasie Logo" data-hide-on-error>
                 <div class="brand-text">
                     <span class="brand-title">Flug der Fantasie</span>
                     <span class="brand-sub">Reisen • Erleben • Entspannen</span>
                 </div>
             </a>
-            <nav class="nav-links">
+            <nav class="nav-links" aria-label="Hauptnavigation">
                 <a href="#reisen">Virtuelle Reisen</a>
                 <a href="#golf-spiele">Golf &amp; Spiele</a>
                 <a href="#weitere-erlebnisse">Weitere Angebote</a>
@@ -824,12 +37,13 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <main id="main">
+
     <section class="hero" id="top">
         <div class="hero-grid">
             <div>
                 <div class="hero-logo-wrap">
-                    <img src="IMG_9038.jpeg" alt="Flug der Fantasie Emblem" onerror="this.style.display='none'">
+                    <img src="IMG_9038.jpeg" alt="Flug der Fantasie Emblem" data-hide-on-error>
                 </div>
                 <span class="badge">Begleitete Virtuelle Realität für Seniorinnen, Senioren &amp; Genießer</span>
                 <h1>Entdecken Sie neue Orte bequem im Sitzen – sicher und persönlich begleitet</h1>
@@ -838,19 +52,19 @@
                 </p>
 
                 <ul class="hero-highlights">
-                    <li><span class="check-icon">✓</span> <span><strong>Bequem &amp; sicher im Sitzen:</strong> Schritt-für-Schritt-Einführung ganz ohne Vorkenntnisse</span></li>
-                    <li><span class="check-icon">✓</span> <span><strong>Persönlicher Besuch vor Ort:</strong> Wir kommen direkt in Ihre Einrichtung, Ihr Pflegeheim oder Ihre Seniorenrunde</span></li>
-                    <li><span class="check-icon">✓</span> <span><strong>Individuell abgestimmt:</strong> Jedes Programm richtet sich nach Ihren Wünschen und Ihrer Verfassung</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span> <span><strong>Bequem &amp; sicher im Sitzen:</strong> Schritt-für-Schritt-Einführung ganz ohne Vorkenntnisse</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span> <span><strong>Persönlicher Besuch vor Ort:</strong> Wir kommen direkt in Ihre Einrichtung, Ihr Pflegeheim oder Ihre Seniorenrunde</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span> <span><strong>Individuell abgestimmt:</strong> Jedes Programm richtet sich nach Ihren Wünschen und Ihrer Verfassung</span></li>
                 </ul>
 
                 <div class="hero-actions">
-                    <button type="button" class="btn btn-primary" onclick="openBookingModal()">
-                        <span>✉️</span>
+                    <button type="button" class="btn btn-primary" data-open-modal>
+                        <span aria-hidden="true">✉️</span>
                         <span>Für Kontakt und Terminvereinbarung schreiben Sie bitte eine kurze Nachricht und beschreiben Sie Ihr Anliegen</span>
                     </button>
 
                     <a href="mailto:flugderfantasie@gmail.com?subject=Anfrage%20%E2%80%93%20Flug%20der%20Fantasie" class="btn btn-mail">
-                        <span>📧</span>
+                        <span aria-hidden="true">📧</span>
                         <span>Direkt E-Mail senden: flugderfantasie@gmail.com</span>
                     </a>
                 </div>
@@ -858,7 +72,7 @@
 
             <div class="hero-visual">
                 <div class="hero-card">
-                    <img src="https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=1000&q=80" alt="Gemeinsam virtuelle Welten im Sitzen entdecken">
+                    <img src="https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=1000&q=80" alt="Gemeinsam virtuelle Welten im Sitzen entdecken" referrerpolicy="no-referrer">
                     <div class="hero-caption">
                         Allein, mit der Familie oder in der Seniorenrunde – unvergessliche Momente erleben
                     </div>
@@ -867,7 +81,6 @@
         </div>
     </section>
 
-    <!-- Main Experiences Section -->
     <section id="reisen">
         <div class="container">
             <div class="section-header">
@@ -877,11 +90,10 @@
 
             <div class="experience-list">
 
-                <!-- 1. Virtuelle Reisen -->
                 <article class="experience-item">
                     <div class="exp-media">
                         <span class="exp-tag">1. Beliebtestes Erlebnis</span>
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=80" alt="Virtuelle Weltreisen und Alpenpanoramen">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=80" alt="Virtuelle Weltreisen und Alpenpanoramen" loading="lazy" referrerpolicy="no-referrer">
                     </div>
                     <div class="exp-content">
                         <h3>Virtuelle Weltreisen &amp; Naturpanoramen</h3>
@@ -896,11 +108,10 @@
                     </div>
                 </article>
 
-                <!-- 2. Golf & Spiele mit Instruktor -->
                 <article class="experience-item reverse" id="golf-spiele">
                     <div class="exp-media">
                         <span class="exp-tag">2. Aktiv &amp; Spielerisch</span>
-                        <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=1000&q=80" alt="Virtuelles Golf und Freizeitspiele mit Instruktor">
+                        <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=1000&q=80" alt="Virtuelles Golf und Freizeitspiele mit Instruktor" loading="lazy" referrerpolicy="no-referrer">
                     </div>
                     <div class="exp-content">
                         <h3>Golf &amp; Freizeitspiele mit persönlichem Instruktor</h3>
@@ -915,11 +126,10 @@
                     </div>
                 </article>
 
-                <!-- 3. Entspannung & Ruhe -->
                 <article class="experience-item" id="weitere-erlebnisse">
                     <div class="exp-media">
                         <span class="exp-tag">3. Wohlfühlen &amp; Balance</span>
-                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="Entspannung und Ruhe in idyllischen Naturlandschaften">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="Entspannung und Ruhe in idyllischen Naturlandschaften" loading="lazy" referrerpolicy="no-referrer">
                     </div>
                     <div class="exp-content">
                         <h3>Entspannung, Ruhe &amp; geführte Meditation</h3>
@@ -934,11 +144,10 @@
                     </div>
                 </article>
 
-                <!-- 4. Film über sich selbst & Gemeinsam Erleben -->
                 <article class="experience-item reverse">
                     <div class="exp-media">
                         <span class="exp-tag">4. Persönliche Erinnerungen</span>
-                        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=80" alt="Gemeinsam Erleben und persönlicher Erinnerungsfilm">
+                        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=80" alt="Gemeinsam Erleben und persönlicher Erinnerungsfilm" loading="lazy" referrerpolicy="no-referrer">
                     </div>
                     <div class="exp-content">
                         <h3>Film über sich selbst &amp; Gemeinsam Erleben</h3>
@@ -957,7 +166,6 @@
         </div>
     </section>
 
-    <!-- Contact & Booking Callout -->
     <section id="kontakt">
         <div class="container">
             <div class="booking-section">
@@ -967,40 +175,41 @@
                 </p>
 
                 <div class="booking-buttons">
-                    <button type="button" class="btn btn-gold-solid" onclick="openBookingModal()">
-                        <span>✉️</span>
+                    <button type="button" class="btn btn-gold-solid" data-open-modal>
+                        <span aria-hidden="true">✉️</span>
                         <span>Für Kontakt und Terminvereinbarung schreiben Sie bitte eine kurze Nachricht und beschreiben Sie Ihr Anliegen</span>
                     </button>
                 </div>
 
                 <div class="contact-bar">
-                    <a href="mailto:flugderfantasie@gmail.com">📧 flugderfantasie@gmail.com</a>
-                    <a href="tel:+4917660468555">📞 +49 176 60468555 (Telefon &amp; WhatsApp)</a>
-                    <a href="https://flugderfantasie.de" target="_blank" rel="noopener">🌐 flugderfantasie.de</a>
+                    <a href="mailto:flugderfantasie@gmail.com"><span aria-hidden="true">📧</span> flugderfantasie@gmail.com</a>
+                    <a href="https://flugderfantasie.de" target="_blank" rel="noopener"><span aria-hidden="true">🌐</span> flugderfantasie.de</a>
                 </div>
 
                 <div class="price-banner">
-                    💶 <strong style="color: #fde68a;">Preise:</strong> ab <strong>59 €</strong> (45 Minuten) – der genaue Preis wird nach persönlicher Beratung festgelegt.
+                    <span aria-hidden="true">💶</span> <strong class="price-label">Preise:</strong> ab <strong>59 €</strong> (45 Minuten) – der genaue Preis wird nach persönlicher Beratung festgelegt. Alle Preise sind Endpreise.
+                    <!-- Optional statt "Alle Preise sind Endpreise.":
+                         a) mit Umsatzsteuer:  Alle Preise inkl. gesetzlicher MwSt.
+                         b) Kleinunternehmer:  Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. -->
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Author Section -->
     <section class="author-section" id="autor">
         <div class="container">
             <div class="author-card">
                 <div class="author-photo-wrap">
-                    <img src="IMG_1202.jpeg" alt="Alexey Olegowitsch Postoronko – Gründer und persönlicher Begleiter von Flug der Fantasie">
+                    <img src="IMG_1202.jpeg" alt="Oleksii Postoronko – Gründer und persönlicher Begleiter von Flug der Fantasie" loading="lazy">
                 </div>
                 <div class="author-info">
                     <span class="author-badge">Über den Gründer &amp; Begleiter</span>
-                    <div class="author-name">Alex Postoronko</div>
+                    <div class="author-name">Oleksii Postoronko</div>
                     <h2>Vertrauen, Erfahrung und menschliche Nähe</h2>
                     <blockquote class="author-quote">
                         „In meiner Vergangenheit war ich zunächst Sportler und anschließend Trainer – wie ein roter Faden zog sich dabei mein Beruf als Psychologe durch mein Leben, und auch als Freiwilliger durfte ich Menschen unterstützen. Heute bin ich selbstständig tätig und bleibe ein verlässlicher Begleiter in dem neuen Bereich der virtuellen Realität.“
                     </blockquote>
-                    <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
+                    <p class="author-text">
                         Diese Verbindung aus sportlicher Begeisterung, psychologischer Einfühlsamkeit und jahrelanger Erfahrung im Umgang mit Menschen bildet das Fundament von <strong>Flug der Fantasie</strong>. Jede Sitzung wird mit Ruhe, Respekt und persönlicher Aufmerksamkeit gestaltet.
                     </p>
                     <div class="author-pillars">
@@ -1014,14 +223,11 @@
         </div>
     </section>
 
-    <!-- Impressum (§ 5 DDG) -->
     <section class="privacy-section" id="impressum">
         <div class="container">
             <div class="privacy-card">
                 <h2>Impressum</h2>
-                <p>
-                    Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG):
-                </p>
+                <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG):</p>
 
                 <h3>Anbieter und Verantwortlicher</h3>
                 <p>
@@ -1033,14 +239,19 @@
 
                 <h3>Kontakt</h3>
                 <p>
-                    Telefon &amp; WhatsApp: +49 176 60468555<br>
                     E-Mail: flugderfantasie@gmail.com<br>
+                    Kontaktformular: <a href="#kontakt">flugderfantasie.de/#kontakt</a><br>
                     Website: https://flugderfantasie.de
                 </p>
 
                 <h3>Berufsbezeichnung und Qualifikationshinweis</h3>
                 <p>
                     Begleitete Virtuelle Realität für Einrichtungen und Pflegeheime. Psychologische Ausbildung und Tätigkeit als Psychologe stammen aus der Ukraine; eine deutsche Anerkennung der Berufsbezeichnung liegt nicht vor.
+                </p>
+
+                <h3>Verbraucherstreitbeilegung</h3>
+                <p>
+                    Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
                 </p>
 
                 <h3>Haftung für Inhalte und Links</h3>
@@ -1051,71 +262,86 @@
         </div>
     </section>
 
-    <!-- Datenschutzerklärung (DSGVO) -->
     <section class="privacy-section" id="datenschutz">
         <div class="container">
             <div class="privacy-card">
-                <h2>Datenschutzerklärung (DSGVO)</h2>
+                <h2>Datenschutzerklärung</h2>
                 <p>
-                    Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir verarbeiten Ihre Daten daher ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TKG/TDDDG). In diesen Datenschutzinformationen informieren wir Sie über die wichtigsten Aspekte der Datenverarbeitung im Rahmen unserer Website <strong>flugderfantasie.de</strong>.
+                    Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir verarbeiten Ihre Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TDDDG). Hier informieren wir Sie über die wichtigsten Aspekte der Datenverarbeitung auf <strong>flugderfantasie.de</strong>.
                 </p>
 
                 <h3>1. Verantwortlicher</h3>
                 <p>
-                    Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br>
                     <strong>Oleksii Postoronko</strong> – Flug der Fantasie<br>
-                    Anschrift: Stromberger Str. 36, 55411 Bingen am Rhein<br>
-                    Telefon &amp; WhatsApp: +49 176 60468555<br>
+                    Stromberger Str. 36, 55411 Bingen am Rhein<br>
                     E-Mail: flugderfantasie@gmail.com
                 </p>
 
                 <h3>2. Hosting und Zugriffsdaten</h3>
                 <p>
-                    Diese Website wird über GitHub Pages (GitHub Inc.) und Cloudflare (Cloudflare, Inc.) bereitgestellt. Beim Aufruf der Website werden durch den Browser automatisch technische Verbindungsdaten (z. B. IP-Adresse, Datum und Uhrzeit des Zugriffs, Browsertyp) verarbeitet, um die Sicherheit und Stabilität der Auslieferung zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).
+                    Diese Website wird über GitHub Pages (GitHub, Inc., USA) und Cloudflare (Cloudflare, Inc., USA) bereitgestellt. Beim Aufruf werden technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Datum und Uhrzeit, Browsertyp) verarbeitet, um die Seite auszuliefern und ihre Sicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an einem sicheren und stabilen Betrieb). Wir speichern diese Daten nicht selbst; die Speicherdauer richtet sich nach den Vorgaben der Anbieter. Soweit Daten in die USA übermittelt werden, geschieht dies auf Grundlage des EU-US Data Privacy Framework bzw. von Standardvertragsklauseln (Art. 45, 46 DSGVO).
                 </p>
 
-                <h3>3. Kontaktaufnahme per Formular, E-Mail, Telefon oder WhatsApp</h3>
+                <h3>3. Schriftarten</h3>
                 <p>
-                    Wenn Sie über das Kontaktformular auf dieser Website, per E-Mail, telefonisch oder per WhatsApp Kontakt mit uns aufnehmen, werden Ihre angegebenen Daten (Name, Kontaktdaten, Ihr Anliegen) zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Das Kontaktformular öffnet Ihr eigenes E-Mail-Programm zur direkten Übermittlung an <strong>flugderfantasie@gmail.com</strong>; es erfolgt keine automatische Speicherung in einer Website-Datenbank. Die Verarbeitung erfolgt auf Grundlage Ihrer Einwilligung bzw. zur Durchführung vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. a und lit. b DSGVO). Diese Daten geben wir nicht ohne Ihre Einwilligung an Dritte weiter.
+                    Die auf dieser Website verwendeten Schriftarten werden lokal von unserem eigenen Webspace geladen. Es wird keine Verbindung zu Servern von Google oder anderen Schriftanbietern aufgebaut.
                 </p>
 
-                <h3>4. Ihre Rechte nach der DSGVO</h3>
+                <h3>4. Externe Bilder (Unsplash)</h3>
                 <p>
-                    Ihnen stehen bezüglich Ihrer bei uns gespeicherten Daten grundsätzlich die Rechte auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO), Widerruf einer erteilten Einwilligung (Art. 7 Abs. 3 DSGVO) sowie Widerspruch (Art. 21 DSGVO) zu. Zudem haben Sie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde (z. B. dem Landesbeauftragten für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz).
+                    Einige Bilder auf dieser Website werden von Servern von Unsplash (Unsplash Inc., USA, bzw. dessen Content-Delivery-Netzwerk) geladen. Dabei wird Ihre IP-Adresse an diesen Anbieter übermittelt, damit die Bilder angezeigt werden können. Die Übermittlung Ihrer Seitenadresse (Referrer) unterbinden wir. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer ansprechenden Darstellung). Weitere Informationen finden Sie in der Datenschutzerklärung von Unsplash.
                 </p>
+
+                <h3>5. Kontaktaufnahme per Formular oder E-Mail</h3>
+                <p>
+                    Wenn Sie uns über das Kontaktformular oder per E-Mail kontaktieren, verarbeiten wir Ihre Angaben (Name, Kontaktdaten, Anliegen) zur Bearbeitung Ihrer Anfrage und für Anschlussfragen. Das Formular speichert nichts auf dieser Website: Es öffnet Ihr eigenes E-Mail-Programm mit einer vorbereiteten Nachricht an <strong>flugderfantasie@gmail.com</strong>. Der Versand erfolgt erst, wenn Sie die Nachricht dort absenden. Unser E-Mail-Postfach wird bei Google (Google Ireland Limited, Irland; ggf. Datenübermittlung an Google LLC, USA, auf Grundlage des EU-US Data Privacy Framework) betrieben.
+                </p>
+                <p>
+                    Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) bzw. die Durchführung vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO). Wir löschen Ihre Anfrage, sobald sie vollständig bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Bitte teilen Sie uns in Ihrer Nachricht keine Gesundheitsdaten mit.
+                </p>
+
+                <h3>6. Cookies und Tracking</h3>
+                <p>
+                    Wir setzen keine Cookies zu Analyse- oder Werbezwecken ein und nutzen keine Tracking-Dienste.
+                </p>
+
+                <h3>7. Ihre Rechte</h3>
+                <p>
+                    Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20), Widerruf einer Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3) sowie Widerspruch (Art. 21). Zudem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz.
+                </p>
+                <p>Stand: November 2026</p>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
+    </main>
+
     <footer>
         <p>
             <strong>Flug der Fantasie</strong> • <a href="https://flugderfantasie.de">flugderfantasie.de</a> •
             E-Mail: <a href="mailto:flugderfantasie@gmail.com">flugderfantasie@gmail.com</a> •
-            Tel. &amp; WhatsApp: <a href="tel:+4917660468555">+49 176 60468555</a> •
             <a href="#impressum">Impressum</a> •
             <a href="#datenschutz">Datenschutzerklärung</a>
         </p>
-        <p style="margin-top: 0.6rem; opacity: 0.8;">
+        <p class="footer-note">
             © 2026 Flug der Fantasie – Begleitete virtuelle Ausflüge, Golf &amp; Entspannung. Alle Rechte vorbehalten.
         </p>
     </footer>
 
-    <!-- Booking / Contact Modal -->
     <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
-        <div class="modal-box">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="modal-header">
-                <h3>Kontakt &amp; Terminvereinbarung</h3>
-                <button type="button" class="close-btn" onclick="closeBookingModal()" aria-label="Schließen">&times;</button>
+                <h3 id="modalTitle">Kontakt &amp; Terminvereinbarung</h3>
+                <button type="button" class="close-btn" data-close-modal aria-label="Schließen">&times;</button>
             </div>
             <div class="modal-body">
-                <p style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.95rem;">
-                    Für Kontakt und Terminvereinbarung schreiben Sie bitte eine kurze Nachricht und beschreiben Sie Ihr Anliegen. Ihre Anfrage wird direkt an <strong>flugderfantasie@gmail.com</strong> vorbereitet.
+                <p class="modal-intro">
+                    Für Kontakt und Terminvereinbarung schreiben Sie bitte eine kurze Nachricht und beschreiben Sie Ihr Anliegen. Ihre Anfrage wird in Ihrem E-Mail-Programm an <strong>flugderfantasie@gmail.com</strong> vorbereitet.
                 </p>
-                <form onsubmit="sendBookingEmail(event)">
+                <form id="bookingForm">
                     <div class="form-group">
                         <label for="senderName">Ihr Name</label>
-                        <input type="text" id="senderName" required placeholder="z. B. Maria Müller">
+                        <input type="text" id="senderName" required autocomplete="name" placeholder="z. B. Maria Müller">
                     </div>
                     <div class="form-group">
                         <label for="senderContact">Ihre Telefonnummer oder E-Mail-Adresse</label>
@@ -1128,56 +354,20 @@
                     <div class="consent-row">
                         <input type="checkbox" id="privacyConsent" required>
                         <label for="privacyConsent">
-                            Ich habe die <a href="#datenschutz" onclick="closeBookingModal()">Datenschutzerklärung</a> zur Kenntnis genommen und bin damit einverstanden, dass meine Angaben zur Kontaktaufnahme und Rückfrage verarbeitet werden. *
+                            Ich habe die <a href="#datenschutz" data-close-modal-link>Datenschutzerklärung</a> zur Kenntnis genommen und bin damit einverstanden, dass meine Angaben zur Kontaktaufnahme und Rückfrage verarbeitet werden. *
                         </label>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
-                        <span>✉️</span>
-                        <span>Nachricht an flugderfantasie@gmail.com öffnen</span>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span aria-hidden="true">✉️</span>
+                        <span>Nachricht vorbereiten</span>
                     </button>
+                    <p class="form-hint">
+                        Öffnet sich kein E-Mail-Programm, schreiben Sie uns bitte direkt an flugderfantasie@gmail.com. Bitte keine Gesundheitsdaten angeben.
+                    </p>
                 </form>
             </div>
         </div>
     </div>
 
-    <script>
-        function openBookingModal() {
-            document.getElementById('bookingModal').classList.add('active');
-        }
-
-        function closeBookingModal() {
-            document.getElementById('bookingModal').classList.remove('active');
-        }
-
-        function sendBookingEmail(event) {
-            event.preventDefault();
-            const consent = document.getElementById('privacyConsent');
-            if (!consent.checked) {
-                consent.focus();
-                return;
-            }
-            const name = document.getElementById('senderName').value.trim();
-            const contact = document.getElementById('senderContact').value.trim();
-            const message = document.getElementById('senderMessage').value.trim();
-
-            const subject = encodeURIComponent('Termin- und Kontaktanfrage – ' + name);
-            const body = encodeURIComponent(
-                'Guten Tag,\n\n' +
-                'Name: ' + name + '\n' +
-                'Rückruf / Kontakt: ' + contact + '\n' +
-                'Datenschutzhinweis: Akzeptiert\n\n' +
-                'Anliegen:\n' + message + '\n\n' +
-                'Mit freundlichen Grüßen\n' + name
-            );
-
-            window.location.href = 'mailto:flugderfantasie@gmail.com?subject=' + subject + '&body=' + body;
-            closeBookingModal();
-        }
-
-        window.addEventListener('click', function(e) {
-            if (e.target.id === 'bookingModal') closeBookingModal();
-        });
-    </script>
 </body>
 </html>
-
